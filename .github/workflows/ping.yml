@@ -1,8 +1,9 @@
+
 name: Keep API Awake
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '3,13,23,33,43,53 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -10,7 +11,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Ping API Endpoint
+      - name: Ping FastAPI on Render
         run: |
-          echo "Ping started at $(date -u)"
-          curl -L --retry 2 --connect-timeout 10 --max-time 30 -f -s -o /dev/null -w "Status: %{http_code}\n" https://YOUR-API-NAME.onrender.com
+          echo "Sending request to Render API..."
+
+          curl -L -sS --fail-with-body \
+            --connect-timeout 10 \
+            --max-time 30 \
+            -w "\nHTTP Status: %{http_code}\n" \
+            https://campusconnect-api-cpw5.onrender.com
